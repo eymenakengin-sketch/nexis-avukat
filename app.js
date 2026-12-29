@@ -105,22 +105,37 @@ function ortakAlanlariKur() {
     if (el) el.href = o.yolTarifiLinki;
   });
 
-  // Çalışma alanları fihristi & form select
+  // Çalışma alanları fihristi & form select (innerHTML yerine güvenli DOM)
   const alanListe = document.querySelector("#alanlar-liste");
   const selectEl = document.querySelector("#form-alan-secim");
   if (alanListe && selectEl) {
-    alanListe.innerHTML = "";
-    selectEl.innerHTML = "";
+    alanListe.replaceChildren();
+    selectEl.replaceChildren();
 
     o.calismaAlanlari.forEach((alan) => {
       const li = document.createElement("li");
       li.className = "fihrist-satir";
-      li.innerHTML = `
-        <span class="fihrist-no" aria-hidden="true">${alan.no}</span>
-        <h3 class="fihrist-baslik">${alan.baslik}</h3>
-        <p class="fihrist-ozet">${alan.ozet}</p>
-        <button type="button" class="fihrist-sec-btn" data-alan="${alan.baslik}">Ön Görüşme Seç</button>
-      `;
+
+      const noEl = document.createElement("span");
+      noEl.className = "fihrist-no";
+      noEl.setAttribute("aria-hidden", "true");
+      noEl.textContent = alan.no;
+
+      const h3 = document.createElement("h3");
+      h3.className = "fihrist-baslik";
+      h3.textContent = alan.baslik;
+
+      const p = document.createElement("p");
+      p.className = "fihrist-ozet";
+      p.textContent = alan.ozet;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "fihrist-sec-btn";
+      btn.dataset.alan = alan.baslik;
+      btn.textContent = "Ön Görüşme Seç";
+
+      li.append(noEl, h3, p, btn);
       alanListe.appendChild(li);
 
       const opt = document.createElement("option");
@@ -149,12 +164,16 @@ function ortakAlanlariKur() {
   // SSS
   const sssListe = document.querySelector("#sss-liste");
   if (sssListe) {
-    sssListe.innerHTML = "";
+    sssListe.replaceChildren();
     o.sss.forEach((madde, i) => {
       const d = document.createElement("details");
       d.className = "sss-madde";
       if (i === 0) d.open = true;
-      d.innerHTML = `<summary>${madde.soru}</summary><p>${madde.cevap}</p>`;
+      const sum = document.createElement("summary");
+      sum.textContent = madde.soru;
+      const p = document.createElement("p");
+      p.textContent = madde.cevap;
+      d.append(sum, p);
       sssListe.appendChild(d);
     });
   }
@@ -179,25 +198,37 @@ function moduUygula(mod) {
   document.querySelector("#kisiler-baslik").textContent = m.kisilerBaslik;
   document.querySelector("#footer-ad").textContent = m.markaKisa;
 
+  const navHakkinda = document.querySelector("#nav-hakkinda");
+  if (navHakkinda) {
+    navHakkinda.textContent = aktifMod === "buro" ? "Büromuz & Ekip" : "Özgeçmiş";
+  }
+
   // Künye satırları
   const kunyeListe = document.querySelector("#kunye-liste");
-  kunyeListe.innerHTML = "";
+  kunyeListe.replaceChildren();
   m.kunyeSatirlar.forEach((s) => {
     const div = document.createElement("div");
-    div.innerHTML = `<dt>${s.etiket}</dt><dd>${s.deger}</dd>`;
+    const dt = document.createElement("dt");
+    dt.textContent = s.etiket;
+    const dd = document.createElement("dd");
+    dd.textContent = s.deger;
+    div.append(dt, dd);
     kunyeListe.appendChild(div);
   });
 
   // Özgeçmiş veya Avukat Kadrosu
   const kisilerListe = document.querySelector("#kisiler-liste");
-  kisilerListe.innerHTML = "";
+  kisilerListe.replaceChildren();
   m.kisiler.forEach((k) => {
     const li = document.createElement("li");
-    li.innerHTML = `
-      <span class="kronoloji-donem">${k.donem}</span>
-      <strong>${k.ad}</strong>
-      <p>${k.detay}</p>
-    `;
+    const span = document.createElement("span");
+    span.className = "kronoloji-donem";
+    span.textContent = k.donem;
+    const strong = document.createElement("strong");
+    strong.textContent = k.ad;
+    const p = document.createElement("p");
+    p.textContent = k.detay;
+    li.append(span, strong, p);
     kisilerListe.appendChild(li);
   });
 
