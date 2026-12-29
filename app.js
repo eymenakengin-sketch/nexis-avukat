@@ -3,7 +3,25 @@
 // Tek config.js dosyasından Bireysel Avukat / Hukuk Bürosu modlarını yönetir.
 // ============================================================================
 const CFG = window.HUKUK_CONFIG;
-let aktifMod = CFG.varsayilanMod === "buro" ? "buro" : "bireysel";
+if (!CFG) {
+  console.error("HUKUK_CONFIG yüklenemedi: config.js dosyasını kontrol edin.");
+}
+let aktifMod = CFG && CFG.varsayilanMod === "buro" ? "buro" : "bireysel";
+const azHareketSorgu = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function metinYaz(secici, metin) {
+  const el = document.querySelector(secici);
+  if (el) el.textContent = metin;
+}
+
+function whatsappAc(url) {
+  const pencere = window.open(url, "_blank");
+  if (pencere) {
+    pencere.opener = null;
+  } else {
+    window.location.href = url;
+  }
+}
 
 // #17 Toast Bildirim
 const toastEl = document.querySelector("#toast-bildirim");
@@ -43,21 +61,21 @@ if (temaBtn) {
   });
 }
 
-// #22 Ripple
-document.querySelectorAll(".btn").forEach((btn) => {
-  btn.addEventListener("pointerdown", (e) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const rect = btn.getBoundingClientRect();
-    const boyut = Math.max(rect.width, rect.height);
-    const dalga = document.createElement("span");
-    dalga.className = "ripple-dalga";
-    dalga.style.width = `${boyut}px`;
-    dalga.style.height = `${boyut}px`;
-    dalga.style.left = `${e.clientX - rect.left - boyut / 2}px`;
-    dalga.style.top = `${e.clientY - rect.top - boyut / 2}px`;
-    btn.appendChild(dalga);
-    dalga.addEventListener("animationend", () => dalga.remove());
-  });
+// #22 Ripple — tek event delegation
+document.addEventListener("pointerdown", (e) => {
+  if (azHareketSorgu.matches) return;
+  const btn = e.target.closest(".btn, .fihrist-sec-btn");
+  if (!btn) return;
+  const rect = btn.getBoundingClientRect();
+  const boyut = Math.max(rect.width, rect.height);
+  const dalga = document.createElement("span");
+  dalga.className = "ripple-dalga";
+  dalga.style.width = `${boyut}px`;
+  dalga.style.height = `${boyut}px`;
+  dalga.style.left = `${e.clientX - rect.left - boyut / 2}px`;
+  dalga.style.top = `${e.clientY - rect.top - boyut / 2}px`;
+  btn.appendChild(dalga);
+  dalga.addEventListener("animationend", () => dalga.remove(), { once: true });
 });
 
 // Mobil menü
@@ -181,56 +199,57 @@ function ortakAlanlariKur() {
 
 // Bireysel Avukat <-> Hukuk Bürosu modunu uygula
 function moduUygula(mod) {
+  if (!CFG) return;
   aktifMod = mod === "buro" ? "buro" : "bireysel";
   const m = CFG.modlar[aktifMod];
   const o = CFG.ortak;
 
   document.title = `${m.markaKisa} | ${o.sehir}`;
-  document.querySelector("#marka-ad").textContent = m.markaKisa;
-  document.querySelector("#marka-alt").textContent = m.markaAlt;
-  document.querySelector("#hero-etiket").textContent = m.ustEtiket;
-  document.querySelector("#hero-baslik").textContent = m.heroBaslik;
-  document.querySelector("#hero-aciklama").textContent = m.heroAciklama;
-  document.querySelector("#kunye-baslik").textContent = m.kunyeBaslik;
-  document.querySelector("#hakkinda-etiket").textContent = m.hakkindaEtiket;
-  document.querySelector("#hakkinda-baslik").textContent = m.hakkindaBaslik;
-  document.querySelector("#hakkinda-metin").textContent = m.hakkindaMetin;
-  document.querySelector("#kisiler-baslik").textContent = m.kisilerBaslik;
-  document.querySelector("#footer-ad").textContent = m.markaKisa;
-
-  const navHakkinda = document.querySelector("#nav-hakkinda");
-  if (navHakkinda) {
-    navHakkinda.textContent = aktifMod === "buro" ? "Büromuz & Ekip" : "Özgeçmiş";
-  }
+  metinYaz("#marka-ad", m.markaKisa);
+  metinYaz("#marka-alt", m.markaAlt);
+  metinYaz("#hero-etiket", m.ustEtiket);
+  metinYaz("#hero-baslik", m.heroBaslik);
+  metinYaz("#hero-aciklama", m.heroAciklama);
+  metinYaz("#kunye-baslik", m.kunyeBaslik);
+  metinYaz("#hakkinda-etiket", m.hakkindaEtiket);
+  metinYaz("#hakkinda-baslik", m.hakkindaBaslik);
+  metinYaz("#hakkinda-metin", m.hakkindaMetin);
+  metinYaz("#kisiler-baslik", m.kisilerBaslik);
+  metinYaz("#footer-ad", m.markaKisa);
+  metinYaz("#nav-hakkinda", aktifMod === "buro" ? "Büromuz & Ekip" : "Özgeçmiş");
 
   // Künye satırları
   const kunyeListe = document.querySelector("#kunye-liste");
-  kunyeListe.replaceChildren();
-  m.kunyeSatirlar.forEach((s) => {
-    const div = document.createElement("div");
-    const dt = document.createElement("dt");
-    dt.textContent = s.etiket;
-    const dd = document.createElement("dd");
-    dd.textContent = s.deger;
-    div.append(dt, dd);
-    kunyeListe.appendChild(div);
-  });
+  if (kunyeListe) {
+    kunyeListe.replaceChildren();
+    m.kunyeSatirlar.forEach((s) => {
+      const div = document.createElement("div");
+      const dt = document.createElement("dt");
+      dt.textContent = s.etiket;
+      const dd = document.createElement("dd");
+      dd.textContent = s.deger;
+      div.append(dt, dd);
+      kunyeListe.appendChild(div);
+    });
+  }
 
   // Özgeçmiş veya Avukat Kadrosu
   const kisilerListe = document.querySelector("#kisiler-liste");
-  kisilerListe.replaceChildren();
-  m.kisiler.forEach((k) => {
-    const li = document.createElement("li");
-    const span = document.createElement("span");
-    span.className = "kronoloji-donem";
-    span.textContent = k.donem;
-    const strong = document.createElement("strong");
-    strong.textContent = k.ad;
-    const p = document.createElement("p");
-    p.textContent = k.detay;
-    li.append(span, strong, p);
-    kisilerListe.appendChild(li);
-  });
+  if (kisilerListe) {
+    kisilerListe.replaceChildren();
+    m.kisiler.forEach((k) => {
+      const li = document.createElement("li");
+      const span = document.createElement("span");
+      span.className = "kronoloji-donem";
+      span.textContent = k.donem;
+      const strong = document.createElement("strong");
+      strong.textContent = k.ad;
+      const p = document.createElement("p");
+      p.textContent = k.detay;
+      li.append(span, strong, p);
+      kisilerListe.appendChild(li);
+    });
+  }
 
   // Genel WhatsApp linklerini aktif marka adıyla güncelle
   const genelMesaj = encodeURIComponent(
@@ -270,6 +289,7 @@ if (form) {
   const hataEl = document.querySelector("#form-hata");
   const gonderBtn = document.querySelector("#gonder-btn");
   const gonderMetin = gonderBtn ? gonderBtn.querySelector(".gonder-metin") : null;
+  let gonderTimer = null;
 
   if (notEl && notKapsayici && hataEl) {
     notEl.addEventListener("input", () => {
@@ -282,17 +302,20 @@ if (form) {
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const ad = adEl ? adEl.value.trim() : "";
+    if (!CFG) return;
+    const ad = adEl ? adEl.value.trim().slice(0, 80) : "";
     const alan = alanEl ? alanEl.value : "Hukuki Danışmanlık";
-    const not = notEl ? notEl.value.trim() : "";
+    const not = notEl ? notEl.value.trim().slice(0, 800) : "";
 
     if (!not) {
-      notKapsayici.classList.add("hata-aktif");
-      hataEl.textContent = "Lütfen görüşmek istediğiniz konuyu kısaca yazın.";
-      notKapsayici.classList.remove("hata-titre");
-      void notKapsayici.offsetWidth;
-      notKapsayici.classList.add("hata-titre");
-      notEl.focus();
+      if (notKapsayici && hataEl) {
+        notKapsayici.classList.add("hata-aktif");
+        hataEl.textContent = "Lütfen görüşmek istediğiniz konuyu kısaca yazın.";
+        notKapsayici.classList.remove("hata-titre");
+        void notKapsayici.offsetWidth;
+        notKapsayici.classList.add("hata-titre");
+      }
+      if (notEl) notEl.focus();
       return;
     }
 
@@ -302,29 +325,27 @@ if (form) {
       : `Merhaba ${marka}, konu: ${alan}. ${not}`;
 
     if (gonderBtn && gonderMetin) {
+      clearTimeout(gonderTimer);
       gonderBtn.classList.remove("gonderildi");
       void gonderBtn.offsetWidth;
       gonderBtn.classList.add("gonderildi");
       gonderMetin.textContent = "WhatsApp'a Aktarıldı!";
-      setTimeout(() => {
+      gonderTimer = setTimeout(() => {
         gonderBtn.classList.remove("gonderildi");
         gonderMetin.textContent = "WhatsApp ile Randevu Talep Et";
       }, 2200);
     }
 
     bildirimGoster("Ön görüşme talebiniz WhatsApp'a aktarılıyor...");
-    window.open(
-      `https://wa.me/${CFG.ortak.whatsapp}?text=${encodeURIComponent(tamMesaj)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    whatsappAc(`https://wa.me/${CFG.ortak.whatsapp}?text=${encodeURIComponent(tamMesaj)}`);
   });
 }
 
 // Yıl
-const yilEl = document.querySelector("#yil");
-if (yilEl) yilEl.textContent = String(new Date().getFullYear());
+metinYaz("#yil", String(new Date().getFullYear()));
 
 // Başlat
-ortakAlanlariKur();
-moduUygula(aktifMod);
+if (CFG) {
+  ortakAlanlariKur();
+  moduUygula(aktifMod);
+}

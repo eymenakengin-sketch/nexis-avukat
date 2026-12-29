@@ -723,6 +723,8 @@ html[data-tema="koyu"] .rota-btn:hover {
 }
 
 .fihrist-sec-btn {
+  position: relative;
+  overflow: hidden;
   padding: 8px 13px;
   background: transparent;
   border: 1px solid var(--cizgi);
