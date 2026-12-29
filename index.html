@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231b4332'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='20' fill='%23f4f2ec'%3E%C2%A7%3C/text%3E%3C/svg%3E" />
+  <title>Örnek: Av. Bora Kırılmaz | Hukuk &amp; Danışmanlık Şablonu</title>
+  <meta name="description" content="Örnek avukat ve hukuk bürosu tanıtım şablonu. Tüm kişi ve iletişim bilgileri temsilidir." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("hukuk-tema");
+        if (t === "koyu") document.documentElement.setAttribute("data-tema", "koyu");
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./config.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="atla-link" href="#ana-icerik">İçeriğe geç</a>
+
+  <!-- ÜST BAR -->
+  <header class="ust-bar">
+    <div class="kapsayici nav-icerik">
+      <a href="#ust" class="marka">
+        <span class="marka-simge" aria-hidden="true">§</span>
+        <span class="marka-metin">
+          <strong id="marka-ad">Örnek: Av. Bora Kırılmaz</strong>
+          <span id="marka-alt">ÖRNEK BARO · HUKUK &amp; DANIŞMANLIK (ŞABLON)</span>
+        </span>
+      </a>
+
+      <nav id="nav-linkler" class="nav-linkler" aria-label="Ana menü">
+        <a href="#alanlar">Çalışma Alanları</a>
+        <a href="#hakkinda">Özgeçmiş</a>
+        <a href="#sss">Sık Sorulanlar</a>
+        <a href="#iletisim">İletişim &amp; Konum</a>
+        <a href="tel:+900000000000" class="nav-tel ara-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="tel-yazi">Örnek: 0212 000 00 00</span>
+        </a>
+      </nav>
+
+      <div class="nav-kontroller">
+        <!-- #51 Gündüz / Gece Anahtarı -->
+        <button id="tema-btn" class="tema-anahtar" type="button" role="switch" aria-checked="false" aria-label="Karanlık veya aydınlık temaya geç">
+          <span class="tema-ray" aria-hidden="true">
+            <span class="tema-yildiz y1"></span>
+            <span class="tema-yildiz y2"></span>
+            <span class="tema-yildiz y3"></span>
+            <span class="tema-bulut"></span>
+            <span class="tema-top"><span class="tema-ay-kesik"></span></span>
+          </span>
+        </button>
+
+        <button id="menu-btn" class="menu-btn" type="button" aria-label="Menüyü aç veya kapat" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+
+    <!-- ASİMETRİK EDİTÖRYAL HERO + BARO KÜNYE DOSYASI -->
+    <section id="ust" class="hero">
+      <div class="kapsayici hero-grid">
+        <div class="hero-sol">
+          <p id="hero-etiket" class="etiket">ÖRNEK BARO · SİCİL NO: 00000 (TEMSİLİ ŞABLON)</p>
+          <h1 id="hero-baslik" class="yazi-acilis-1">Açık hukuki değerlendirme, düzenli dosya takibi.</h1>
+          <p id="hero-aciklama" class="hero-aciklama yazi-acilis-2">
+            Örnek açıklama: Aile, iş, ticaret, gayrimenkul ve ceza hukuku alanlarında bireysel ve kurumsal hukuki danışmanlık ile dava takibi hizmeti sunan örnek avukat tanıtım şablonu.
+          </p>
+
+          <div class="hero-aksiyonlar">
+            <a href="#iletisim" class="btn btn-ana">
+              <span>Ön Görüşme Talep Et</span>
+            </a>
+            <a href="#" class="btn btn-whatsapp whatsapp-genel" target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>WhatsApp Hattı</span>
+            </a>
+            <a href="tel:+900000000000" class="btn btn-cerceve ara-link">
+              <span>Ara</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Baro & Ofis Künye Kartı (Stok fotoğraf klişesi yerine gerçek hukuki bilgi) -->
+        <aside class="kunye-kart" aria-label="Baro ve ofis bilgileri">
+          <div class="kunye-ust">
+            <span class="kunye-etiket">OFİS KÜNYESİ</span>
+            <strong id="kunye-baslik">Örnek: Av. Bora Kırılmaz</strong>
+          </div>
+
+          <dl id="kunye-liste" class="kunye-liste"></dl>
+
+          <div class="kunye-alt">
+            <div class="kunye-adres">
+              <span>OFİS ADRESİ</span>
+              <p id="kunye-adres-metin"></p>
+            </div>
+            <a id="kunye-harita-link" href="https://maps.google.com" class="rota-btn kayan-ok-btn" target="_blank" rel="noopener noreferrer">
+              <span>Yol Tarifi</span>
+              <span class="ok-yuva" aria-hidden="true">
+                <svg class="ok-1" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                <svg class="ok-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ÇALIŞMA ALANLARI (FİHRİST TABLOSU) -->
+    <section id="alanlar" class="bolum bolum-yuzey">
+      <div class="kapsayici">
+        <div class="bolum-baslik-satir">
+          <div>
+            <p class="etiket">ÇALIŞMA ALANLARI</p>
+            <h2>Hukuki destek sunulan başlıca alanlar.</h2>
+          </div>
+          <p class="bolum-ozet">
+            İlgili alanı seçerek ön görüşme formunda konunuzu doğrudan işaretleyebilirsiniz.
+          </p>
+        </div>
+
+        <ol id="alanlar-liste" class="fihrist-liste"></ol>
+      </div>
+    </section>
+
+    <!-- ÖZGEÇMİŞ / EKİP (MODA GÖRE DİNAMİK) -->
+    <section id="hakkinda" class="bolum bolum-zemin">
+      <div class="kapsayici hakkinda-grid">
+        <div class="hakkinda-sol">
+          <p id="hakkinda-etiket" class="etiket">ÖZGEÇMİŞ &amp; YAKLAŞIM</p>
+          <h2 id="hakkinda-baslik">Hukuki süreçte netlik ve öngörülebilirlik.</h2>
+          <p id="hakkinda-metin" class="hakkinda-metin"></p>
+        </div>
+
+        <div class="hakkinda-sag">
+          <h3 id="kisiler-baslik" class="alt-baslik">Eğitim ve Mesleki Geçmiş</h3>
+          <ol id="kisiler-liste" class="kronoloji-liste"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIK SORULAN SORULAR (TBB UYUMLU ŞEFFAF BİLGİLENDİRME) -->
+    <section id="sss" class="bolum bolum-yuzey">
+      <div class="kapsayici sss-grid">
+        <div class="sss-sol">
+          <p class="etiket">BİLGİLENDİRME</p>
+          <h2>Süreç hakkında sık sorulanlar.</h2>
+          <p class="bolum-ozet">
+            Vekaletname, gizlilik ve ücretlendirme esasları hakkında kısa bilgilendirme notları.
+          </p>
+        </div>
+
+        <div id="sss-liste" class="sss-liste"></div>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM, KONUM & ÖN GÖRÜŞME FORMU -->
+    <section id="iletisim" class="bolum bolum-zemin">
+      <div class="kapsayici iletisim-grid">
+        <div class="iletisim-sol">
+          <p class="etiket">İLETİŞİM &amp; RANDEVU</p>
+          <h2>Ön görüşme için ulaşın.</h2>
+
+          <dl class="iletisim-liste">
+            <div>
+              <dt>Ofis Adresi</dt>
+              <dd id="iletisim-adres"></dd>
+            </div>
+            <div>
+              <dt>Telefon</dt>
+              <dd><a href="tel:+900000000000" class="ara-link tel-yazi">Örnek: 0212 000 00 00</a></dd>
+            </div>
+            <div>
+              <dt>E-posta</dt>
+              <dd><a id="eposta-link" href="mailto:ornek@hukuksablon.example">ornek@hukuksablon.example</a></dd>
+            </div>
+            <div>
+              <dt>Çalışma Saatleri</dt>
+              <dd id="iletisim-saat"></dd>
+            </div>
+          </dl>
+
+          <div class="iletisim-aksiyonlar">
+            <a id="harita-link" href="https://maps.google.com" class="btn btn-ana kayan-ok-btn" target="_blank" rel="noopener noreferrer">
+              <span>Haritada Yol Tarifi</span>
+              <span class="ok-yuva" aria-hidden="true">
+                <svg class="ok-1" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                <svg class="ok-2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </span>
+            </a>
+            <a href="tel:+900000000000" class="btn btn-cerceve ara-link">Hemen Ara</a>
+          </div>
+        </div>
+
+        <div class="form-kutu">
+          <h3>Ön Görüşme Talebi</h3>
+          <p>Konunuzu kısaca belirtin; mesajınız doğrudan ofis WhatsApp hattına düzenli biçimde aktarılır.</p>
+
+          <form id="gorusme-formu" class="gorusme-formu" novalidate>
+            <label class="form-alan">
+              <span>Adınız Soyadınız</span>
+              <input id="form-ad" type="text" placeholder="Örnek: Ali Veli" />
+            </label>
+
+            <label class="form-alan">
+              <span>İlgili Hukuk Alanı</span>
+              <select id="form-alan-secim"></select>
+            </label>
+
+            <label class="form-alan" id="form-not-kapsayici">
+              <span>Kısa Özet</span>
+              <textarea id="form-not" rows="4" placeholder="Örn: Kira tespit davası hakkında yüz yüze ön görüşme randevusu talep ediyorum." required></textarea>
+              <span id="form-hata" class="form-hata" role="alert" aria-live="polite"></span>
+            </label>
+
+            <button id="gonder-btn" type="submit" class="btn btn-whatsapp btn-tam gonder-btn">
+              <svg class="ucak-ikon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              <span class="gonder-metin">WhatsApp ile Randevu Talep Et</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TBB UYUMLU YASAL UYARI & FOOTER -->
+  <footer class="alt-bilgi">
+    <div class="kapsayici">
+      <p class="yasal-uyari">
+        <strong>Yasal Bilgilendirme:</strong> Bu internet sitesi, Türkiye Barolar Birliği Meslek Kuralları ve Reklam Yasağı Yönetmeliği hükümleri çerçevesinde yalnızca bilgilendirme amacıyla hazırlanmıştır. Site içeriği hukuki görüş, danışmanlık veya reklam teşkil etmez; örnek şablon bilgileri temsilidir.
+      </p>
+      <div class="alt-satir">
+        <p>&copy; <span id="yil">2026</span> <span id="footer-ad">Örnek: Av. Bora Kırılmaz</span></p>
+        <p class="imza">Tasarım &amp; Şablon: Nexis Studio</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DEMO MODU GEÇİŞ ÇUBUĞU (config.js -> demoSwitcher: false ile gizlenir) -->
+  <div id="demo-bar" class="demo-bar" hidden aria-label="Şablon görünüm modu">
+    <span class="demo-etiket">Şablon Önizleme:</span>
+    <button type="button" class="demo-sec" data-mod="bireysel">Bireysel Avukat</button>
+    <button type="button" class="demo-sec" data-mod="buro">Hukuk Bürosu</button>
+  </div>
+
+  <!-- #17 Bildirim (Toast) -->
+  <div id="toast-bildirim" class="toast-bildirim" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <!-- Mobil sabit alt iletişim çubuğu -->
+  <div class="mobil-alt-bar" aria-label="Hızlı iletişim">
+    <a href="tel:+900000000000" class="btn btn-ana ara-link">Ara</a>
+    <a href="#" class="btn btn-whatsapp whatsapp-genel" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </div>
+</body>
+</html>
