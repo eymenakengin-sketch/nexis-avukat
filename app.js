@@ -267,7 +267,7 @@ function moduUygula(mod) {
 
 // Demo switcher kurulumu
 const demoBar = document.querySelector("#demo-bar");
-if (demoBar && CFG.demoSwitcher) {
+if (demoBar && CFG && CFG.demoSwitcher) {
   demoBar.hidden = false;
   demoBar.querySelectorAll(".demo-sec").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -303,6 +303,7 @@ if (form) {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!CFG) return;
+    if (gonderBtn && gonderBtn.classList.contains("gonderildi")) return;
     const ad = adEl ? adEl.value.trim().slice(0, 80) : "";
     const alan = alanEl ? alanEl.value : "Hukuki Danışmanlık";
     const not = notEl ? notEl.value.trim().slice(0, 800) : "";
